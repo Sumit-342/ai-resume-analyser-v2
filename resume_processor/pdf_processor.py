@@ -136,13 +136,17 @@ def process_resume(file_path):
                     "text": text
                 })
 
+            if not full_text.strip():
+                raise ValueError("PDF contains no extractable text")
+            
             # Return structured resume information
             return {
                 "full_text": full_text,
                 "pages": pages,
                 "hyperlinks": extracted_links,
                 "ocr_required_pages": ocr_required_pages,
-                "pages_with_images": pages_with_images
+                "pages_with_images": pages_with_images,
+                "extraction_status": "success"
             }
 
     except pymupdf.FileDataError as e:
@@ -157,25 +161,31 @@ def process_resume(file_path):
 #     r'C:\AI Resume Analyzer V2\test_files\Sumit_Singh_Resume.pdf'
 # )
 
+# result = process_resume(
+#     r"C:\Users\Sumit\Downloads\test2.pdf"
+# )
+
+
 result = process_resume(
-    r"C:\AI Resume Analyzer V2\test_files\Sample_Resume_Aarav_Mehta.pdf"
+    r"C:\Users\Sumit\Downloads\test3.pdf"
 )
 
-# print("\nFULL RESUME TEXT:")
-# print(result["full_text"])
+print("\nFULL RESUME TEXT:")
+print(result["full_text"])
 
-# print("\nPAGE-WISE TEXT:")
-# for page in result["pages"]:
-#     print(page)
+print("\nPAGE-WISE TEXT:")
+for page in result["pages"]:
+    print(page)
 
-# print("\nOCR REQUIRED PAGES:")
-# print(result["ocr_required_pages"])
+print("\nOCR REQUIRED PAGES:")
+print(result["ocr_required_pages"])
 
-# print("\nPAGES WITH IMAGES:")
-# print(result["pages_with_images"])
+print("\nPAGES WITH IMAGES:")
+print(result["pages_with_images"])
 
 print("\nEXTRACTED HYPERLINKS:")
 for link in result["hyperlinks"]:
     print(link)
     print("-" * 50)
 
+print(result["extraction_status"])
