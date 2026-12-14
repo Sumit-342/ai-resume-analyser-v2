@@ -1,1 +1,6 @@
 PyMuPDF
+Langgraph
+Langchain
+langchain-groq
+pydantic
+python-dotenv

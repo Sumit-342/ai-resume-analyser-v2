@@ -166,26 +166,26 @@ def process_resume(file_path):
 # )
 
 
-result = process_resume(
-    r"C:\Users\Sumit\Downloads\test3.pdf"
-)
+# result = process_resume(
+#     r"C:\Users\Sumit\Downloads\test3.pdf"
+# )
 
-print("\nFULL RESUME TEXT:")
-print(result["full_text"])
+# print("\nFULL RESUME TEXT:")
+# print(result["full_text"])
 
-print("\nPAGE-WISE TEXT:")
-for page in result["pages"]:
-    print(page)
+# print("\nPAGE-WISE TEXT:")
+# for page in result["pages"]:
+#     print(page)
 
-print("\nOCR REQUIRED PAGES:")
-print(result["ocr_required_pages"])
+# print("\nOCR REQUIRED PAGES:")
+# print(result["ocr_required_pages"])
 
-print("\nPAGES WITH IMAGES:")
-print(result["pages_with_images"])
+# print("\nPAGES WITH IMAGES:")
+# print(result["pages_with_images"])
 
-print("\nEXTRACTED HYPERLINKS:")
-for link in result["hyperlinks"]:
-    print(link)
-    print("-" * 50)
+# print("\nEXTRACTED HYPERLINKS:")
+# for link in result["hyperlinks"]:
+#     print(link)
+#     print("-" * 50)
 
-print(result["extraction_status"])
+# print(result["extraction_status"])
