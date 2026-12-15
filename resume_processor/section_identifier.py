@@ -8,7 +8,8 @@ import json
 from pdf_processor import process_resume
 from project_extractor import (
     prepare_projects_text,
-    filter_project_hyperlinks
+    filter_project_hyperlinks,
+    extract_projects
 )
 
 load_dotenv()
@@ -34,8 +35,6 @@ class ResumeSection(BaseModel):
 
     start_line: int = Field(description="Starting line index")
     end_line: int = Field(description="Ending line index")
-
-
 
 
 class ResumeStructure(BaseModel):
@@ -243,24 +242,14 @@ if __name__ == "__main__":
     else:
         print("\nNo Projects section found.")  
 
-    test_lines = [
-        "AI Resume Analyzer",
-        "Developed using Python.",
-        "GitHub:",
-        "https://github.com/example"
-    ]
+    print("\n--- Extracted Projects ---")
 
-    test_links = [
-        {
-            "label": "GitHub",
-            "text": "https://github.com/example",
-            "line_text": "GitHub: https://github.com/example",
-            "url": "https://github.com/example"
-        }
-    ]
+    project_result = extract_projects(
+        projects_text,
+        project_links
+    )
 
-    print("\n--- Separate Line Test ---")
-    print(filter_project_hyperlinks(test_lines, test_links))     
+    print(project_result.model_dump_json(indent=2))
 
     print("\n--- Extracted Resume Sections ---")
 

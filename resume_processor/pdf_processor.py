@@ -180,9 +180,9 @@ def process_resume(file_path):
 #     r'C:\AI Resume Analyzer V2\test_files\Sumit_Singh_Resume.pdf'
 # )
 
-result = process_resume(
-    r"C:\AI Resume Analyzer V2\test_files\Sample_Resume_Aarav_Mehta.pdf"
-)
+# result = process_resume(
+#     r"C:\AI Resume Analyzer V2\test_files\Sample_Resume_Aarav_Mehta.pdf"
+# )
 
 
 # result = process_resume(
