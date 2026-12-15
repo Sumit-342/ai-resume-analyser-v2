@@ -6,6 +6,10 @@ import time
 import json
 
 from pdf_processor import process_resume
+from project_extractor import (
+    prepare_projects_text,
+    filter_project_hyperlinks
+)
 
 load_dotenv()
 
@@ -159,12 +163,6 @@ def identify_resume_sections(numbered_text: str, hyperlinks: list):
 
 
 
-
-
-
-
-
-
 # --------------------------------------------------
 # Testing
 # --------------------------------------------------
@@ -173,7 +171,7 @@ if __name__ == "__main__":
 
     start_time = time.perf_counter()
 
-    file_path = r"C:\AI Resume Analyzer V2\test_files\Sumit_Singh_Resume.pdf"
+    file_path = r"C:\AI Resume Analyzer V2\test_files\Sample_Resume_Aarav_Mehta.pdf"
 
     # PDF Processing
     pdf_start = time.perf_counter()
@@ -211,6 +209,58 @@ if __name__ == "__main__":
 
     # Extract original text for each identified section
     lines = pdf_data["full_text"].splitlines()
+
+    # Find the Projects section
+    project_section = next(
+        (
+            section for section in result.sections
+            if section.section_type == "projects"
+        ),
+        None
+    )
+
+    if project_section:
+
+        # Prepare Projects section text
+        projects_text, projects_lines = prepare_projects_text(
+            pdf_data["full_text"],
+            project_section.start_line,
+            project_section.end_line
+        )
+
+        # Filter project-related hyperlink candidates
+        project_links = filter_project_hyperlinks(
+            projects_lines,
+            pdf_data["hyperlinks"]
+        )
+
+        print("\n--- Project Hyperlinks ---")
+
+        for link in project_links:
+            print(link)
+            print("-" * 50)
+
+    else:
+        print("\nNo Projects section found.")  
+
+    test_lines = [
+        "AI Resume Analyzer",
+        "Developed using Python.",
+        "GitHub:",
+        "https://github.com/example"
+    ]
+
+    test_links = [
+        {
+            "label": "GitHub",
+            "text": "https://github.com/example",
+            "line_text": "GitHub: https://github.com/example",
+            "url": "https://github.com/example"
+        }
+    ]
+
+    print("\n--- Separate Line Test ---")
+    print(filter_project_hyperlinks(test_lines, test_links))     
 
     print("\n--- Extracted Resume Sections ---")
 

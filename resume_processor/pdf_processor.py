@@ -94,7 +94,25 @@ def process_resume(file_path):
 
                     if matched_words:
 
+                        # Sort matched words from left to right
+                        matched_words.sort(key=lambda word: word[0])
+
                         first_word = matched_words[0]
+
+                        # Retrieve all words belonging to the same text line
+                        line_words = sorted(
+                            [
+                                word for word in words
+                                if word[5] == first_word[5]
+                                and word[6] == first_word[6]
+                            ],
+                            key=lambda word: word[0]
+                        )
+
+                        # Reconstruct the complete text line
+                        line_text = " ".join(
+                            word[4] for word in line_words
+                        )
 
                         # Get words appearing before the hyperlink on the same line
                         preceding_words = [
@@ -125,6 +143,7 @@ def process_resume(file_path):
                             "text": " ".join(
                                 word[4] for word in matched_words
                             ),
+                            "line_text": line_text,
                             "url": url,
                             "page_number": page_number,
                             "position": tuple(link_rect)
@@ -161,9 +180,9 @@ def process_resume(file_path):
 #     r'C:\AI Resume Analyzer V2\test_files\Sumit_Singh_Resume.pdf'
 # )
 
-# result = process_resume(
-#     r"C:\Users\Sumit\Downloads\test2.pdf"
-# )
+result = process_resume(
+    r"C:\AI Resume Analyzer V2\test_files\Sample_Resume_Aarav_Mehta.pdf"
+)
 
 
 # result = process_resume(
@@ -189,3 +208,10 @@ def process_resume(file_path):
 #     print("-" * 50)
 
 # print(result["extraction_status"])
+
+
+# print("\nHYPERLINK METADATA:")
+
+# for link in result["hyperlinks"]:
+#     print(link)
+#     print("-" * 50)
